@@ -16,26 +16,14 @@ A Windows desktop application for managing TV shows with missing episodes. Parse
 - Activity tracking (records when shows are copied or opened in browser)
 - Persistent settings in JSON format with validation on startup
 
-## Requirements
+## How to use
 
-- Windows 7 or later
+### Requirements
+
+- Windows 10 version 20H2 or later
 - .NET Framework 4.8.1
 
-## Setup
-
-1. Clone or download the project
-2. Open `tv-rename-missing-xml-tool.sln` in Visual Studio
-3. Build the solution (Release build automatically creates a zip package)
-4. Run `TV Rename Missing XML Parser.exe`
-
-## Building a Release
-
-When you build in Release mode, a Post-Build Event automatically creates a release package:
-- Location: `TV Rename Missing XML Parser/bin/Release/tv-rename-missing-xml-tool.zip`
-- Contains: executable, DLLs, and default settings file
-- Ready to distribute or run on another machine
-
-## Usage
+### Usage
 
 1. **Load XML file**: Click "Load XML" to browse for your TV Rename `missing.xml` file (supports network paths)
 2. **View shows**: Shows appear alphabetically in the main TreeView
@@ -48,11 +36,11 @@ When you build in Release mode, a Post-Build Event automatically creates a relea
 7. **Smart defaults**: First launch uses default max age (14 days); after using the app, new sessions default to "last activity time + 1 day" to show recently missing episodes
 8. **Help**: Click the Help button to view keyboard shortcuts and control reference
 
-## Configuration
+### Configuration
 
 Settings are stored in `settings.json`. The file only shows fields with values when `omitNullsInJson` is enabled, making it easy to hand-edit like a traditional config file.
 
-### General Settings
+#### General Settings
 
 - `xmlFilePath`: Path to your TV Rename XML file (local or network path)
 - `torrentSites`: List of torrent search sites with URL patterns
@@ -64,11 +52,11 @@ Settings are stored in `settings.json`. The file only shows fields with values w
 - `defaultShowSpecials`: Default specials visibility for new shows (default: true)
 - `omitNullsInJson`: When true, only non-null fields appear in the JSON file (default: false)
 
-### Activity Tracking
+#### Activity Tracking
 
 - `lastActivityTime`: Timestamp of last copy/browser action (auto-tracked, ISO 8601 format). Used to automatically set search age on startup to "last activity + 1 day"
 
-### Shows and Settings
+#### Shows and Settings
 
 Settings are stored in `settings.json` under the `shows` array. Only shows with custom settings are persisted.
 
@@ -87,4 +75,20 @@ If a show has none of these custom settings, it won't appear in `settings.json`.
 }
 ```
 
-**Default values** are defined in `settings.default.json`. If a setting is missing or invalid in `settings.json`, the app loads the default from this file. Never hardcode configuration values in code; they belong in `settings.default.json`.
+**Default values** are defined in `settings.default.json`. If a setting is missing or invalid in `settings.json`, the app loads the default from this file.
+
+## Building
+
+### Setup
+
+1. Clone or download the project
+2. Open `tv-rename-missing-xml-tool.sln` in Visual Studio
+3. Build the solution (Release build automatically creates a zip package)
+4. Run `TV Rename Missing XML Parser.exe`
+
+### Building a Release
+
+When you build in Release mode, a Post-Build Event automatically creates a release package:
+- Location: `TV Rename Missing XML Parser/bin/Release/tv-rename-missing-xml-tool.zip`
+- Contains: executable, DLLs, and default settings file
+- Ready to distribute or run on another machine
