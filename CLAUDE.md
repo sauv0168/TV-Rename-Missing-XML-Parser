@@ -2,8 +2,6 @@
 
 ## Shared rules
 
-This project's file structure replaces the one in `D:\dev\projects\CLAUDE.md`.
-
 @~/.claude/rules-optional/task-rules.md
 
 ## Project rules
