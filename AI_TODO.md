@@ -15,4 +15,10 @@
 - Add shortcut key combo for copy with/without episode name (maybe Ctrl+Shift+C vs Ctrl+C, or separate keys)
 - Refactor keyboard shortcuts: create KeyboardController to centralize key bindings (separate TODO, not urgent)
 - See CHARTER.md for feature completion status
-- All completed features marked with ✓ in CHARTER.md
+- All completed features marked with [x] in CHARTER.md
+
+## Notes
+
+- Open question: README says "Windows 7 or later" with a .NET Framework 4.8.1 target. Verify the OS floor for 4.8.1 and decide whether to keep the line.
+- Uncommitted changes (`.gitignore`, `AI_TODO.md`, `CHARTER.md`, `CLAUDE.md`, `README.md`): decide whether to commit, and split into separate commits if so.
+- Open question: how should ignoring a whole show be stored? Options: one show-level flag in the JSON, or mark every episode as ignored. Decide together next session; the CHARTER line stays `[ ]` until then.

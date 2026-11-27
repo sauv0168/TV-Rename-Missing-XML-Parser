@@ -10,7 +10,7 @@ A Windows desktop application for managing TV shows with missing episodes. Parse
 - Smart search defaults based on last activity time (shows episodes from last activity day minus 1)
 - Show all episodes for a show if any episode is within the search age filter
 - Manage show settings and metadata (IMDB ID, Clean Title for search)
-- Direct integration with torrent sites (1337x)
+- Direct integration with torrent sites (1337x, The Pirate Bay)
 - Copy show/episode information via Ctrl+C
 - Custom browser support (configure browser path in settings)
 - Activity tracking (records when shows are copied or opened in browser)
@@ -31,7 +31,7 @@ A Windows desktop application for managing TV shows with missing episodes. Parse
 ## Building a Release
 
 When you build in Release mode, a Post-Build Event automatically creates a release package:
-- Location: `Release/tv-rename-missing-xml-tool.zip`
+- Location: `TV Rename Missing XML Parser/bin/Release/tv-rename-missing-xml-tool.zip`
 - Contains: executable, DLLs, and default settings file
 - Ready to distribute or run on another machine
 
@@ -56,6 +56,7 @@ Settings are stored in `settings.json`. The file only shows fields with values w
 
 - `xmlFilePath`: Path to your TV Rename XML file (local or network path)
 - `torrentSites`: List of torrent search sites with URL patterns
+- `defaultSite`: Torrent site name used for shows without their own site (default: null, which uses the first site in `torrentSites`)
 - `searchDelay`: Debounce delay in milliseconds for search filtering (default: 300ms)
 - `browserPath`: Optional custom browser executable path (leave empty to use system default)
 - `defaultMaxSearchAge`: Default episode age filter in days (default: 14)
